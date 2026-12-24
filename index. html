@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOP UP MENA | Free Fire Store</title>
+<meta name="description" content="TOP UP MENA - Recharge tes diamants Free Fire MENA.">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080d18;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 18px;
+ display:flex;align-items:center;justify-content:space-between;
+ background:#101a2b;border-bottom:1px solid #183d65;
+}
+.logo{font-size:22px;font-weight:900;color:#36aaff}
+.logo span{color:white}
+.hero{
+ text-align:center;padding:55px 18px 40px;
+ background:radial-gradient(circle at top,#123d70,#080d18 75%);
+}
+.hero h1{font-size:35px;margin:10px 0;color:#fff}
+.hero h1 span{color:#36aaff}
+.hero p{color:#b5c6dc;line-height:1.6}
+.tag{
+ display:inline-block;padding:8px 14px;
+ border:1px solid #168cff;border-radius:20px;
+ color:#55baff;font-size:12px;
+}
+section{padding:25px 16px;max-width:850px;margin:auto}
+h2{font-size:23px;border-left:4px solid #168cff;padding-left:12px}
+.products{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:13px;
+}
+.card{
+ background:#111d30;border:1px solid #203b5e;
+ border-radius:13px;padding:17px 12px;
+}
+.card h3{font-size:16px;margin:5px 0 12px}
+.price{font-size:20px;color:#48b4ff;font-weight:bold}
+.old{font-size:12px;color:#9aabc0;margin-top:5px}
+button{
+ width:100%;margin-top:13px;padding:12px;
+ background:#168cff;color:white;border:0;
+ border-radius:8px;font-weight:bold;font-size:14px;
+}
+button:active{opacity:.7}
+.info{
+ background:#111d30;padding:18px;border-radius:12px;
+ color:#c4d4e8;line-height:1.7;
+}
+footer{
+ text-align:center;padding:25px 12px;
+ color:#8fa5c0;font-size:12px;
+ border-top:1px solid #203b5e;
+}
+@media(min-width:600px){
+ .products{grid-template-columns:repeat(3,1fr)}
+ .hero h1{font-size:48px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">💎 TOP UP <span>MENA</span></div>
+ <div style="color:#48b4ff;font-size:12px">OFFICIAL STORE</div>
+</header>
+
+<div class="hero">
+ <div class="tag">FREE FIRE • MENA REGION</div>
+ <h1>RECHARGE TES <span>DIAMANTS</span></h1>
+ <p>Des offres accessibles, un service sérieux<br>
+ et une commande simple sur WhatsApp.</p>
+</div>
+
+<section>
+<h2>💎 Diamonds</h2>
+<div class="products" id="diamonds"></div>
+</section>
+
+<section>
+<h2>🎁 Level Up Packages</h2>
+<div class="products" id="levels"></div>
+</section>
+
+<section>
+<h2>👑 Memberships & Pass</h2>
+<div class="products" id="passes"></div>
+</section>
+
+<section>
+<h2>📦 Comment commander ?</h2>
+<div class="info">
+1. Choisis ton pack.<br>
+2. Appuie sur Commander.<br>
+3. Envoie ton identifiant joueur.<br>
+4. Effectue le paiement et attends sa confirmation.<br>
+5. Ta commande sera traitée après vérification du paiement.
+</div>
+</section>
+
+<section>
+<h2>📞 Contact</h2>
+<div class="info">
+Une question ou une commande ?<br>
+Contacte directement TOP UP MENA sur WhatsApp.
+<button onclick="window.open('https://wa.me/261327341331','_blank')">
+CONTACTER SUR WHATSAPP
+</button>
+</div>
+</section>
+
+<footer>
+© 2026 TOP UP MENA — Tous droits réservés.<br>
+Boutique indépendante de recharge Free Fire.
+</footer>
+
+<script>
+const whatsapp = "261327341331";
+
+function createCards(id,items){
+ const container=document.getElementById(id);
+ items.forEach(item=>{
+  const card=document.createElement("div");
+  card.className="card";
+  const name=document.createElement("h3");
+  name.textContent=item.name;
+  const price=document.createElement("div");
+  price.className="price";
+  price.textContent=item.price.toLocaleString("fr-FR")+" Ar";
+  const button=document.createElement("button");
+  button.textContent="COMMANDER";
+  button.onclick=()=>{
+   const message="Bonjour TOP UP MENA ! Je souhaite commander : "+item.name+
+   " au prix de "+item.price+" Ar. Voici mon ID joueur : ";
+   window.open("https://wa.me/"+whatsapp+"?text="+encodeURIComponent(message),"_blank");
+  };
+  card.append(name,price,button);
+  container.appendChild(card);
+ });
+}
+
+createCards("diamonds",[
+ {name:"110 Diamonds 💎",price:5000},
+ {name:"231 Diamonds 💎",price:9700},
+ {name:"583 Diamonds 💎",price:23700},
+ {name:"1188 Diamonds 💎",price:47500},
+ {name:"2420 Diamonds 💎",price:94000}
+]);
+
+createCards("levels",[
+ {name:"Level 6",price:3100},
+ {name:"Level 10",price:4100},
+ {name:"Level 15",price:4100},
+ {name:"Level 20",price:4100},
+ {name:"Level 25",price:4100},
+ {name:"Level 30",price:5900}
+]);
+
+createCards("passes",[
+ {name:"Weekly Membership",price:11500},
+ {name:"Booyah Pass",price:16800},
+ {name:"Monthly Membership",price:50500}
+]);
+</script>
+</body>
+</html>
